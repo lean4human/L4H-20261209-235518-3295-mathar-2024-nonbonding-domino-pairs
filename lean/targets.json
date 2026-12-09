@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-235518-3295-mathar-2024-nonbonding-domino-pairs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A domino occupies two cells of a rectangular board at Manhattan distance $1$. Two dominoes are non-bonding if every cell of either domino is at Manhattan distance at least $2$ from every cell of the other. Let $D(r,c,2)$ be the number of unordered pairs of non-bonding dominoes on a board with $r$ rows and $c$ columns.\n\nDoes the following identity hold for all natural numbers $r,c$ with $r\\ge 3$ and $c\\ge 3$?\n\n$$\n\\begin{aligned}\nD(r,c,2)={}&2c^2r^2-2(cr^2+c^2r)+\\frac{r^2+c^2}{2}\\\\\n           &-22cr+\\frac{59}{2}(c+r)-30.\n\\end{aligned}\n$$",
+          "title": "Mathar’s Conjecture 1 on counting pairs of non-bonding dominoes",
+          "value": "The formula gives the exact count from the two board dimensions and extends the quadratic patterns observed in the fixed-width generating functions."
+        },
+        "zh": {
+          "statement": "一块多米诺骨牌占据矩形棋盘上曼哈顿距离为 $1$ 的两个格子。若一块骨牌的任意格子与另一块骨牌的任意格子的曼哈顿距离至少为 $2$，则称这两块骨牌互不相接。设 $D(r,c,2)$ 为在 $r$ 行 $c$ 列的棋盘上摆放一对互不相接的多米诺骨牌的无序摆法数。\n\n对任意满足 $r\\ge 3$ 且 $c\\ge 3$ 的自然数 $r,c$，下式是否成立？\n\n$$\n\\begin{aligned}\nD(r,c,2)={}&2c^2r^2-2(cr^2+c^2r)+\\frac{r^2+c^2}{2}\\\\\n           &-22cr+\\frac{59}{2}(c+r)-30.\n\\end{aligned}\n$$",
+          "title": "Mathar 猜想 1：互不相接的多米诺骨牌对的计数",
+          "value": "该公式用棋盘的行数和列数直接给出精确计数，将固定列数的生成函数中观察到的二次规律推广到所有满足条件的棋盘。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Richard J. Mathar"
+        ],
+        "locator": "Section 3, p. 11, Conjecture 1, equation (21). Section 1, Definition 1 on p. 1 defines the count.",
+        "path": "README.md",
+        "prior_credit": "Richard J. Mathar proposed the formula in Conjecture 1 by fitting a symmetric polynomial to the counts observed in the paper.",
+        "revision": "27d71af770c50c3a91b2098cf584fd0011bbd65e",
+        "sha256": "7c17268d65654f9772ea25e3af57870167663f2f3e435d9d675e2ec1f10e2321"
+      },
+      "state": "preparing",
+      "target_digest": "3e948b724b1ac63fb870775c5045ca3b63f018c6f3cc55f8c19ac77a0ed8f459"
+    }
+  }
 }
