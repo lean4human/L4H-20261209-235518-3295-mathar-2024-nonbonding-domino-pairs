@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A domino occupies two cells of a rectangular board at Manhattan distance $1$.",
+      "id": "domino",
+      "lean_fragment": "def MatharNonBondingDominoPairs.IsDomino (r c : ℕ) (s : Finset (ℕ × ℕ)) : Prop :=\n  ∃ p q : ℕ × ℕ, s = {p, q} ∧ p.1 < r ∧ p.2 < c ∧ q.1 < r ∧ q.2 < c ∧\n    Nat.dist p.1 q.1 + Nat.dist p.2 q.2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two dominoes are non-bonding if every cell of either domino is at Manhattan distance at least $2$ from every cell of the other.",
+      "id": "non-bonding",
+      "lean_fragment": "def MatharNonBondingDominoPairs.NonBonding (s t : Finset (ℕ × ℕ)) : Prop :=\n  ∀ p ∈ s, ∀ q ∈ t, 2 ≤ Nat.dist p.1 q.1 + Nat.dist p.2 q.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D(r,c,2)$ be the number of unordered pairs of non-bonding dominoes on a board with $r$ rows and $c$ columns.",
+      "id": "pair-count",
+      "lean_fragment": "noncomputable def MatharNonBondingDominoPairs.D2 (r c : ℕ) : ℕ :=\n  {P : Finset (Finset (ℕ × ℕ)) | P.card = 2 ∧ (∀ s ∈ P, MatharNonBondingDominoPairs.IsDomino r c s) ∧\n    ∀ s ∈ P, ∀ t ∈ P, s ≠ t → MatharNonBondingDominoPairs.NonBonding s t}.ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the fixed board, distinct sets of dominoes count as distinct placements, even when a rotation or reflection relates them. Sharing a corner is allowed.",
+      "id": "placement-conventions",
+      "lean_fragment": "def MatharNonBondingDominoPairs.NonBonding (s t : Finset (ℕ × ℕ)) : Prop :=\n  ∀ p ∈ s, ∀ q ∈ t, 2 ≤ Nat.dist p.1 q.1 + Nat.dist p.2 q.2\n\n/-- `D(r, c, 2)`: the sets of two dominoes on the `r × c` board that are non-bonding. -/\nnoncomputable def MatharNonBondingDominoPairs.D2 (r c : ℕ) : ℕ :=\n  {P : Finset (Finset (ℕ × ℕ)) | P.card = 2 ∧ (∀ s ∈ P, MatharNonBondingDominoPairs.IsDomino r c s) ∧\n    ∀ s ∈ P, ∀ t ∈ P, s ≠ t → MatharNonBondingDominoPairs.NonBonding s t}.ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following identity hold for all natural numbers $r,c$ with $r\\ge 3$ and $c\\ge 3$?",
+      "id": "dimension-bounds",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r c : ℕ, 3 ≤ r → 3 ≤ c →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The identity is evaluated over the rationals, with the count and the board dimensions viewed as rational numbers.",
+      "id": "rational-arithmetic",
+      "lean_fragment": "    (MatharNonBondingDominoPairs.D2 r c : ℚ) = 2 * c ^ 2 * r ^ 2 - 2 * (c * r ^ 2 + c ^ 2 * r) + 1 / 2 * (r ^ 2 + c ^ 2) -\n      22 * c * r + 59 / 2 * (c + r) - 30",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nD(r,c,2)={}&2c^2r^2-2(cr^2+c^2r)+\\frac{r^2+c^2}{2}\\\\\n           &-22cr+\\frac{59}{2}(c+r)-30.\n\\end{aligned}\n$$",
+      "id": "polynomial-identity",
+      "lean_fragment": "  ∀ r c : ℕ, 3 ≤ r → 3 ≤ c →\n    (MatharNonBondingDominoPairs.D2 r c : ℚ) = 2 * c ^ 2 * r ^ 2 - 2 * (c * r ^ 2 + c ^ 2 * r) + 1 / 2 * (r ^ 2 + c ^ 2) -\n      22 * c * r + 59 / 2 * (c + r) - 30",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-27d71af770c50c3a91b2098cf584fd0011bbd65e",
+  "reading": {
+    "en": {
+      "contribution": "The conjectured biquadratic gives the exact count from the two board dimensions for every rectangle with at least three rows and three columns.",
+      "credit": "Richard J. Mathar proposed Conjecture 1 in arXiv:2404.18806v1 (2024). TrureTuring records a later formal proof of the same identity in the pinned NonBondingDominoPairs.result.",
+      "motivation": "Counting placements of two dominoes with a cell-separation constraint is a basic instance of counting non-bonding dominoes on a finite board.",
+      "statement": "A domino occupies two cells of a rectangular board at Manhattan distance $1$. Two dominoes are non-bonding if every cell of either domino is at Manhattan distance at least $2$ from every cell of the other. Let $D(r,c,2)$ be the number of unordered pairs of non-bonding dominoes on a board with $r$ rows and $c$ columns.\n\nDoes the following identity hold for all natural numbers $r,c$ with $r\\ge 3$ and $c\\ge 3$?\n\n$$\n\\begin{aligned}\nD(r,c,2)={}&2c^2r^2-2(cr^2+c^2r)+\\frac{r^2+c^2}{2}\\\\\n           &-22cr+\\frac{59}{2}(c+r)-30.\n\\end{aligned}\n$$",
+      "title": "Mathar’s Conjecture 1 on counting pairs of non-bonding dominoes"
+    },
+    "zh": {
+      "contribution": "当棋盘的行数和列数均至少为三时，猜想用一个关于行、列数各为二次的对称多项式给出精确计数。",
+      "credit": "Richard J. Mathar 在 2024 年的 arXiv:2404.18806v1 提出猜想 1。TrureTuring 的固定声明 NonBondingDominoPairs.result 给出同一等式的后续形式化证明。",
+      "motivation": "在有限矩形棋盘上计数满足格间距离限制的两块骨牌摆法，是原文互不相接骨牌计数的基本情形。",
+      "statement": "一块多米诺骨牌占据矩形棋盘上曼哈顿距离为 $1$ 的两个格子。若一块骨牌的任意格子与另一块骨牌的任意格子的曼哈顿距离至少为 $2$，则称这两块骨牌互不相接。设 $D(r,c,2)$ 为在 $r$ 行 $c$ 列的棋盘上摆放一对互不相接的多米诺骨牌的无序摆法数。\n\n对任意满足 $r\\ge 3$ 且 $c\\ge 3$ 的自然数 $r,c$，下式是否成立？\n\n$$\n\\begin{aligned}\nD(r,c,2)={}&2c^2r^2-2(cr^2+c^2r)+\\frac{r^2+c^2}{2}\\\\\n           &-22cr+\\frac{59}{2}(c+r)-30.\n\\end{aligned}\n$$",
+      "title": "Mathar 猜想 1：互不相接的多米诺骨牌对的计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-235518-3295-mathar-2024-nonbonding-domino-pairs",
+  "review_scope": {
+    "boundary_cases": "The 3 by 3 board is included and has count 12 in Figure 1 and Table 3. Either dimension below three is outside the equality’s stated range. Diagonal contact is allowed.",
+    "correspondence": {
+      "conclusion": "The rational cast of the unordered placement count equals the complete biquadratic polynomial of equation (21) for every admissible dimension pair.",
+      "correspondence": "README.md lines 5–14 and 22 correspond to Target.lean lines 4–21. The finite sets implement the positional count and the distance inequality implements the contact convention. The Lean equality preserves all six grouped terms of equation (21).",
+      "definitions": "A domino consists of two edge-adjacent unit squares. Two dominoes are non-bonding when all cross-cell Manhattan distances are at least two. D2 counts two-element sets of such dominoes on fixed board coordinates.",
+      "hypotheses": "Both dimensions are natural numbers at least three. Each domino cell belongs to the fixed rectangle and the prescribed separation applies to every pair of cells in different dominoes.",
+      "reviewer": "site-review-lHnBDQlfF_SXU02fGTwY2HFap8mh7PzleN9olH_hgL4",
+      "scope": "The target covers Conjecture 1 for all r and c at least three. The maximum filling Conjectures 2–4 and the suggested polynomiality argument in Remark 6 have their own source coordinates.",
+      "source_statement": "Mathar, arXiv:2404.18806v1, p. 11, Conjecture 1, equation (21), with the §1 definitions and counting conventions on pp. 1–2."
+    },
+    "dependencies": "The count uses board membership, finite-set cardinality and natural Manhattan distance from Mathlib. Target.lean imports Mathlib. The pinned TrureTuring theorem is used by Solution.lean.",
+    "domains": "Rows and columns are natural-number dimensions. Cells are pairs of natural coordinates in the fixed rectangle. The count is natural and the equation is rational.",
+    "nonvacuity": "Both dimension premises hold at r = c = 3. The horizontal dominoes in the first and third rows using columns zero and one form a qualifying pair there.",
+    "preparer": "site-publication-27d71af770c50c3a91b2098cf584fd0011bbd65e",
+    "reviewer": "site-review-lHnBDQlfF_SXU02fGTwY2HFap8mh7PzleN9olH_hgL4",
+    "source_sha256": "7c17268d65654f9772ea25e3af57870167663f2f3e435d9d675e2ec1f10e2321",
+    "target_digest": "3e948b724b1ac63fb870775c5045ca3b63f018c6f3cc55f8c19ac77a0ed8f459"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard J. Mathar"
+    ],
+    "locator": "Section 3, p. 11, Conjecture 1, equation (21). Section 1, Definition 1 on p. 1 defines the count.",
+    "path": "README.md",
+    "prior_credit": "Richard J. Mathar proposed the formula in Conjecture 1 by fitting a symmetric polynomial to the counts observed in the paper.",
+    "revision": "27d71af770c50c3a91b2098cf584fd0011bbd65e",
+    "sha256": "7c17268d65654f9772ea25e3af57870167663f2f3e435d9d675e2ec1f10e2321"
+  },
+  "source_digest": "7c17268d65654f9772ea25e3af57870167663f2f3e435d9d675e2ec1f10e2321",
+  "sources": {
+    "README.md": {
+      "sha256": "7c17268d65654f9772ea25e3af57870167663f2f3e435d9d675e2ec1f10e2321"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A domino on the `r × c` board: two squares of the board at L1 distance 1. -/\ndef MatharNonBondingDominoPairs.IsDomino (r c : ℕ) (s : Finset (ℕ × ℕ)) : Prop :=\n  ∃ p q : ℕ × ℕ, s = {p, q} ∧ p.1 < r ∧ p.2 < c ∧ q.1 < r ∧ q.2 < c ∧\n    Nat.dist p.1 q.1 + Nat.dist p.2 q.2 = 1\n\n/-- Two dominoes are non-bonding: all their squares are at L1 distance at least 2. -/\ndef MatharNonBondingDominoPairs.NonBonding (s t : Finset (ℕ × ℕ)) : Prop :=\n  ∀ p ∈ s, ∀ q ∈ t, 2 ≤ Nat.dist p.1 q.1 + Nat.dist p.2 q.2\n\n/-- `D(r, c, 2)`: the sets of two dominoes on the `r × c` board that are non-bonding. -/\nnoncomputable def MatharNonBondingDominoPairs.D2 (r c : ℕ) : ℕ :=\n  {P : Finset (Finset (ℕ × ℕ)) | P.card = 2 ∧ (∀ s ∈ P, MatharNonBondingDominoPairs.IsDomino r c s) ∧\n    ∀ s ∈ P, ∀ t ∈ P, s ≠ t → MatharNonBondingDominoPairs.NonBonding s t}.ncard\n\n/-- Mathar's Conjecture 1 (arXiv:2404.18806, 2024). -/\ndef wishpool_target_prop : Prop :=\n  ∀ r c : ℕ, 3 ≤ r → 3 ≤ c →\n    (MatharNonBondingDominoPairs.D2 r c : ℚ) = 2 * c ^ 2 * r ^ 2 - 2 * (c * r ^ 2 + c ^ 2 * r) + 1 / 2 * (r ^ 2 + c ^ 2) -\n      22 * c * r + 59 / 2 * (c + r) - 30\n",
+    "state": "preparing",
+    "target_digest": "3e948b724b1ac63fb870775c5045ca3b63f018c6f3cc55f8c19ac77a0ed8f459"
+  },
+  "target_id": "proposition"
+}

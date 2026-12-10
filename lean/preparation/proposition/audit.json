@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Row r and column c lie outside a zero-indexed board. The bounds include row r−1 and column c−1 when present.",
+      "clause": "domino",
+      "conclusion": "The finite set contains exactly the two edge-adjacent board cells and describes a single domino.",
+      "definitions": "Cell coordinates are natural numbers indexing rows and columns from zero. Nat.dist gives absolute coordinate differences.",
+      "dependencies": "This definition uses Mathlib finite sets and natural-number distance.",
+      "hypotheses": "Each witness satisfies both strict coordinate bounds. Distance one forces the two witnesses to be distinct.",
+      "nonvacuity": "The cells (0,0) and (0,1) witness a horizontal domino for every dimension pair in the conjecture.",
+      "quantifiers": "For each natural board dimension pair and candidate cell set, the two cells are existential witnesses.",
+      "scope_and_credit": "Mathar defines a domino as covering two vertically or horizontally adjacent grid squares in §1, p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distance zero excludes overlap and distance one excludes shared edges. Distance two allows diagonal corner contact.",
+      "clause": "non-bonding",
+      "conclusion": "The inclusive threshold of two excludes both coincident cells and edge-adjacent cells across dominoes.",
+      "definitions": "The sum of the two Nat.dist values is the Manhattan distance between the two cells.",
+      "dependencies": "The distance checks use natural-number addition and order. The domino definition supplies the board cells.",
+      "hypotheses": "The pair count supplies actual board dominoes and applies the predicate to its distinct members.",
+      "nonvacuity": "The dominoes in rows 0 and 2 using columns 0 and 1 satisfy the predicate on a 3 by 3 board.",
+      "quantifiers": "The Lean predicate quantifies over every cell in the first domino and every cell in the second.",
+      "scope_and_credit": "The criterion is the Manhattan-distance characterization immediately before Mathar’s Definition 1 on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton fails the cardinality condition. Two overlapping or edge-adjacent dominoes fail the cross-cell test.",
+      "clause": "pair-count",
+      "conclusion": "One qualifying finite set contributes one placement, with both enumerations of its two dominoes giving the same set.",
+      "definitions": "D2 applies Set.ncard to the family of two-element finite sets of board dominoes.",
+      "dependencies": "D2 uses IsDomino, NonBonding and finite-set membership. Set.ncard gives the exact natural cardinality of this finite family.",
+      "hypotheses": "Cardinality two enforces two distinct dominoes. All members must satisfy IsDomino and every distinct pair must satisfy NonBonding.",
+      "nonvacuity": "A finite board has finitely many cell subsets, hence finitely many domino pairs. Figure 1 gives twelve placements at r = c = 3.",
+      "quantifiers": "For fixed r and c, each candidate placement has two members. Legality applies to each member and separation to each distinct pair of members.",
+      "scope_and_credit": "This is Mathar’s Definition 1 on p. 1 specialized to d = 2 on a fixed board with designated cell coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A corner-touching pair can have cross-cell distance two. A symmetry that fixes the same set leaves a single placement.",
+      "clause": "placement-conventions",
+      "conclusion": "A symmetry-related placement with a different set of dominoes contributes separately. Corner contact is admissible.",
+      "definitions": "Set equality compares sets of board cells. The NonBonding predicate checks distance between cells in different dominoes.",
+      "dependencies": "The finite sets retain coordinates, and the distance inequality enforces the contact rule directly.",
+      "hypotheses": "Dominoes belong to the same fixed board. The cross-cell distance bound applies to all cells of both members.",
+      "nonvacuity": "On a 3 by 3 board, a horizontal domino at (0,0),(0,1) and a vertical one at (1,2),(2,2) touch at a corner.",
+      "quantifiers": "The convention applies to every placement in the count and every pair of distinct members of a placement.",
+      "scope_and_credit": "Mathar gives the contact rule on p. 1 and counts fixed-board positions across symmetries in the text leading to equation (3) on pp. 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair (3,3) lies inside the range. A board with either dimension two lies outside equation (21).",
+      "clause": "dimension-bounds",
+      "conclusion": "The equality is required for every dimension pair satisfying both inclusive inequalities.",
+      "definitions": "The first dimension is the number of rows and the second dimension is the number of columns.",
+      "dependencies": "The premises use natural-number order on the two independent board dimensions.",
+      "hypotheses": "The two successive premises require 3 ≤ r and 3 ≤ c simultaneously.",
+      "nonvacuity": "For r = c = 3 both hypotheses hold, and every choice of larger natural dimensions is also admissible.",
+      "quantifiers": "The target universally quantifies over r and c independently in the natural numbers.",
+      "scope_and_credit": "The two inclusive lower bounds come from Mathar’s Conjecture 1, equation (21) on p. 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the dimensions have different parity, half-integer summands can occur and the full sum preserves their exact contributions.",
+      "clause": "rational-arithmetic",
+      "conclusion": "Rational arithmetic preserves the half-coefficients 1/2 and 59/2 and evaluates the signed terms of the polynomial.",
+      "definitions": "D2 returns a natural count that is coerced to ℚ. The right-hand polynomial uses rational coefficients and the dimension values.",
+      "dependencies": "The statement uses rational field operations, natural casts, numeral interpretation and natural exponentiation.",
+      "hypotheses": "The natural dimension bounds determine the board before its sizes enter the rational equality.",
+      "nonvacuity": "At r = c = 3 the rational polynomial gives 12, which equals the count reported in Figure 1.",
+      "quantifiers": "The rational identity is evaluated for each natural row and column count in the universal target.",
+      "scope_and_credit": "Equation (21) uses the fractions one half and fifty-nine halves. The frozen manuscript specifies ℚ for exact arithmetic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the included corner of the domain, (3,3), the formula evaluates to 12 as recorded in Figure 1 and Table 3.",
+      "clause": "polynomial-identity",
+      "conclusion": "The polynomial has leading term 2c²r², mixed terms −2(cr²+c²r), half the sum of squares, −22cr, (59/2)(c+r), and −30.",
+      "definitions": "The left-hand side is the rational cast of the unordered placement count D2 r c.",
+      "dependencies": "The equality depends on the definitions of domino, cross-cell separation and unordered count and uses rational arithmetic.",
+      "hypotheses": "Both inclusive lower bounds are premises of the equality, with the placement conventions built into D2.",
+      "nonvacuity": "The proposition has admissible instances with nonzero counts, including Figure 1 on the 3 by 3 board.",
+      "quantifiers": "The positive equation is asserted for all admissible natural dimensions r and c.",
+      "scope_and_credit": "Mathar proposed the positive identity in equation (21) on p. 11. TrureTuring supplies the later formal proof in the pinned theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "df6c6e14f2e391df980bb1301a2e8964ee1f71142e8cd0f2c144e812cc5af9b9",
+  "repository": "lean4human/L4H-20261209-235518-3295-mathar-2024-nonbonding-domino-pairs",
+  "reviewer_operation": "site-review-lHnBDQlfF_SXU02fGTwY2HFap8mh7PzleN9olH_hgL4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the board and domino definitions, all cross-cell separation predicates, the fixed-board unordered counting convention, both universal dimension bounds and the entire rational equality in Mathar’s equation (21). Definition 1 and the text around equation (3) ground the counting interpretation. The named conjecture asks exactly for this two-domino count. The maximum filling statements and the suggested polynomiality argument have separate coordinates on p. 12.",
+  "source_digest": "7c17268d65654f9772ea25e3af57870167663f2f3e435d9d675e2ec1f10e2321",
+  "target_id": "proposition"
+}
